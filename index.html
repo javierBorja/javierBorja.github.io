@@ -1,1 +1,632 @@
-Hello world
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javier Borja - Software Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        header .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        header .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        header .contact-info a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+            transition: opacity 0.3s;
+        }
+
+        header .contact-info a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 20px auto 0;
+        }
+
+        /* About */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .languages {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .language-item strong {
+            color: var(--primary-color);
+        }
+
+        /* Experience */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .company {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item .date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .timeline-item ul {
+            margin-top: 10px;
+            margin-left: 20px;
+            color: var(--text-light);
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 8px 0;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .skill-category li:last-child {
+            border-bottom: none;
+        }
+
+        /* Education */
+        .education-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 30px;
+        }
+
+        .education-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .education-item h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .education-item .institution {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .education-item .date {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Awards */
+        .awards-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .award-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .award-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header .subtitle {
+                font-size: 1.2rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Fernando Javier Borja Moretta</h1>
+            <p class="subtitle">Software Developer | Full Stack Engineer</p>
+            <div class="contact-info">
+                <span>📍 Ciudad de México, Mexico</span>
+                <span>📧 <a href="mailto:javier.borja.moretta@gmail.com">javier.borja.moretta@gmail.com</a></span>
+                <span>📱 <a href="tel:+5255135931 03">(+52) 55 1359 3103</a></span>
+                <span>🔗 <a href="https://www.linkedin.com/in/javier-borja-ecuador88/" target="_blank">LinkedIn</a></span>
+                <span>💻 <a href="https://github.com/javierBorja" target="_blank">GitHub</a></span>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#awards">Awards</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>
+                    Software developer with extensive experience in building robust web applications and enterprise systems.
+                    Specialized in full-stack development with expertise in Java, JavaScript, and modern web frameworks.
+                    Passionate about clean code, test-driven development, and creating scalable solutions.
+                </p>
+                <p style="margin-top: 20px;">
+                    Currently based in Mexico City with an MSc in Computer Science from the University of Edinburgh,
+                    bringing international perspective and best practices to software development.
+                </p>
+                <div class="languages">
+                    <div class="language-item">
+                        <strong>Spanish:</strong> Native
+                    </div>
+                    <div class="language-item">
+                        <strong>English:</strong> Fluent (IELTS 7.0)
+                    </div>
+                    <div class="language-item">
+                        <strong>French:</strong> Basic (A2)
+                    </div>
+                    <div class="language-item">
+                        <strong>German:</strong> Basic (A1)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="company">Thoughtworks - Ecuador</div>
+                    <h3>Consultant Developer</h3>
+                    <div class="date">March 2020 - Present</div>
+                    <p>
+                        Developing multiplatform applications using best practices including Clean Code, TDD,
+                        Pyramid Test, and Cloud Computing. Working with modern JavaScript frameworks such as
+                        React, Redux, and Node.js to deliver high-quality solutions.
+                    </p>
+                    <ul>
+                        <li>Implement test-driven development methodologies</li>
+                        <li>Build scalable cloud-based applications</li>
+                        <li>Apply clean code principles and best practices</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="company">Servicio de Rentas Internas (SRI) - Ecuador</div>
+                    <h3>Senior Java Developer</h3>
+                    <div class="date">December 2016 - March 2020</div>
+                    <p>
+                        Led development of critical tax collection and payment systems for Ecuador's Internal Revenue Service.
+                        Built robust web applications handling online tax payments, payment facilities, and catalog migrations.
+                    </p>
+                    <ul>
+                        <li>Developed web applications for online tax payments and payment management</li>
+                        <li>Integrated third-party payment services (Place to Pay) via REST APIs</li>
+                        <li>Implemented batch processing modules following JSR 352 standard</li>
+                        <li>Created responsive and accessible web pages</li>
+                        <li>Migrated databases from Oracle 10g to 12c with zero downtime</li>
+                        <li>Applied TDD methodology for component development</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="company">Ministerio del Ambiente del Ecuador</div>
+                    <h3>Java Web Developer, Team Coordinator & Software Architect</h3>
+                    <div class="date">September 2014 - August 2015</div>
+                    <p>
+                        Served as development team coordinator and software architect, providing technical leadership
+                        and architectural guidance for ministry applications.
+                    </p>
+                    <ul>
+                        <li>Designed software architecture for internal development projects</li>
+                        <li>Coordinated development team for web applications</li>
+                        <li>Developed environmental licensing system using JBPM workflow engine</li>
+                        <li>Built geographic mapping system with GeoServer integration</li>
+                        <li>Integrated payment systems with Ecuador's Central Bank</li>
+                        <li>Implemented government inter-institutional web services integration</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="company">Zenit S.A. de C.V. - México</div>
+                    <h3>Groovy Programmer</h3>
+                    <div class="date">December 2013 - August 2014</div>
+                    <p>
+                        Developed web and mobile systems using Grails/Groovy framework for various clients
+                        including NISSAN and Renault dealerships.
+                    </p>
+                    <ul>
+                        <li>Integrated Intuiface Composer with Grails REST services</li>
+                        <li>Built vehicle financing simulation system for NISSAN & Renault</li>
+                        <li>Developed package tracking systems for banks</li>
+                        <li>Created marketing campaign tracking and analytics tools</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="company">TandiCorp Cia. Ltda. - Ecuador</div>
+                    <h3>Junior Java Developer</h3>
+                    <div class="date">January 2012 - August 2013</div>
+                    <p>
+                        Developed enterprise insurance management system and integration solutions.
+                    </p>
+                    <ul>
+                        <li>Built client-server applications using Flex and Java web services</li>
+                        <li>Developed ERP system for insurance issuance and management</li>
+                        <li>Created reports using Crystal Reports</li>
+                        <li>Implemented multiplatform integration using Mule ESB</li>
+                        <li>Deployed cloud services on Amazon AWS</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="company">Cooperativa de Ahorro y Crédito Nuevo Amanecer Ltda.</div>
+                    <h3>Java Programmer</h3>
+                    <div class="date">August 2010 - February 2011</div>
+                    <p>
+                        Developed core banking and financial system for credit union operations.
+                    </p>
+                    <ul>
+                        <li>Built client-server system for banking transactions</li>
+                        <li>Implemented loan simulation and tracking modules</li>
+                        <li>Configured network infrastructure for client-server communication</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Java (5, 6, 7, 8)</li>
+                        <li>Groovy</li>
+                        <li>Node.js</li>
+                        <li>Grails</li>
+                        <li>PHP</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>React</li>
+                        <li>Redux</li>
+                        <li>JavaScript</li>
+                        <li>jQuery</li>
+                        <li>HTML5 & CSS3</li>
+                        <li>JSF & PrimeFaces</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <ul>
+                        <li>Oracle (10g, 11g, 12c)</li>
+                        <li>PostgreSQL</li>
+                        <li>MySQL</li>
+                        <li>MongoDB</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frameworks & Tools</h3>
+                    <ul>
+                        <li>JPA / Hibernate</li>
+                        <li>Spring / EJB</li>
+                        <li>JUnit / Mockito</li>
+                        <li>Maven</li>
+                        <li>Mule ESB</li>
+                        <li>JBPM</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>DevOps & Cloud</h3>
+                    <ul>
+                        <li>Git / GitLab / SVN</li>
+                        <li>Jenkins</li>
+                        <li>SonarQube</li>
+                        <li>AWS</li>
+                        <li>JBoss EAP</li>
+                        <li>Tomcat</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Methodologies</h3>
+                    <ul>
+                        <li>Clean Code</li>
+                        <li>TDD (Test-Driven Development)</li>
+                        <li>Pyramid Test</li>
+                        <li>Agile / Scrum</li>
+                        <li>Cloud Computing</li>
+                        <li>REST / SOAP APIs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-grid">
+                <div class="education-item">
+                    <h3>MSc Computer Science</h3>
+                    <div class="institution">University of Edinburgh - United Kingdom</div>
+                    <div class="date">September 2015 - August 2016</div>
+                </div>
+
+                <div class="education-item">
+                    <h3>Ingeniería en Sistemas Informáticos y de Computación</h3>
+                    <div class="institution">Escuela Politécnica Nacional - Ecuador</div>
+                    <div class="date">October 2006 - April 2013</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <div class="container">
+            <h2>Awards & Achievements</h2>
+            <div class="awards-list">
+                <div class="award-item">
+                    <h3>SENESCYT Scholarship 2014</h3>
+                    <p>Awarded government scholarship for postgraduate studies</p>
+                </div>
+
+                <div class="award-item">
+                    <h3>Graduated Cum Laude</h3>
+                    <p>Escuela Politécnica Nacional</p>
+                </div>
+
+                <div class="award-item">
+                    <h3>ACM Member</h3>
+                    <p>Association for Computing Machinery (Member #0567637)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Fernando Javier Borja Moretta. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="mailto:javier.borja.moretta@gmail.com">Get in touch</a> |
+                <a href="https://www.linkedin.com/in/javier-borja-ecuador88/" target="_blank">LinkedIn</a> |
+                <a href="https://github.com/javierBorja" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
